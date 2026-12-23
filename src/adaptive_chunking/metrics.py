@@ -534,7 +534,7 @@ def compute_missing_ref_error(chunks: list[str], mentions: list[list[tuple]]) ->
 def compute_filtered_missing_ref_error(
     full_text: str,
     chunks: list[str],
-    entity_pron_pairs: list[list[tuple]]) -> float | None:
+    entity_pron_pairs: list[list[tuple]] | None) -> float | None:
     """Missing reference error for chunks (overlapping or not) based on chunk boundaries (start and end).
 
     A reference is considered *missing* when **any** chunk boundary
@@ -543,7 +543,7 @@ def compute_filtered_missing_ref_error(
     counted at most once, even if multiple boundaries lie in-between.
     """
 
-    if len(entity_pron_pairs) < 1:
+    if entity_pron_pairs is None or len(entity_pron_pairs) < 1:
         print("Warning: no entity-pronoun pairs provided.")
         return None
 
