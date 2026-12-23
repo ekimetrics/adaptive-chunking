@@ -129,6 +129,7 @@ class TestFilteredMissingRefError:
                 self.full_text, ["totally absent chunk"], [[(0, 4), (17, 19)]]
             )
 
-    def test_no_pairs_returns_none(self):
+    @pytest.mark.parametrize("pairs", [None, []])
+    def test_no_pairs_returns_none(self, pairs):
         chunks = ["Alice went home. ", "She slept."]
-        assert compute_filtered_missing_ref_error(self.full_text, chunks, []) is None
+        assert compute_filtered_missing_ref_error(self.full_text, chunks, pairs) is None
